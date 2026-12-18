@@ -1,0 +1,83 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+
+const news = (await getCollection("news"))
+  .filter((item) => !item.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const events = (await getCollection("events"))
+  .filter((item) => !item.data.draft)
+  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+const upcomingEvents = events.filter(
+  (event) => event.data.date >= today
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("de-DE", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Berlin",
+  });
+---
+
+<MainLayout
+  title="Aktuelles & Termine"
+  description="Neuigkeiten und Veranstaltungen des RV Einigkeit 04 Mömlingen."
+>
+  <section class="hero">
+    <div class="container">
+      <h1>Aktuelles & Termine</h1>
+      <p>Neuigkeiten und Veranstaltungen aus unserem Vereinsleben.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Aktuelles</h2>
+
+      <div class="content-grid">
+        {
+          news.map((item) => (
+            <article class="content-card">
+              <time datetime={item.data.date.toISOString()}>
+                {formatDate(item.data.date)}
+              </time>
+              <h3>{item.data.title}</h3>
+              <p>{item.data.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Kommende Termine</h2>
+
+      <div class="content-grid">
+        {
+          upcomingEvents.map((event) => (
+            <article class="content-card">
+              <time datetime={event.data.date.toISOString()}>
+                {formatDate(event.data.date)}
+              </time>
+              <h3>{event.data.title}</h3>
+              <p>{event.data.description}</p>
+              {event.data.time && <p>Uhrzeit: {event.data.time}</p>}
+              {event.data.location && (
+                <p>Ort: {event.data.location}</p>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</MainLayout>
