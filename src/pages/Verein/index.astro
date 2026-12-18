@@ -1,0 +1,103 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+
+const history = [
+  {
+    year: "1904",
+    title: "Die Anfänge",
+    text: `Am 15. Mai 1904 gründeten acht Männer im heutigen Gasthaus Löwen den RV 04.
+    Das Vereinsleben bestand zunächst aus Heimatfesten, gemeinsamen Ausflügen,
+    Geselligkeit und Kameradschaft.
+
+    Neun Jahre später wurde der RV Einigkeit von 17 Männern gegründet.
+    Während der Weltkriege ruhte das Vereinsleben.
+
+    Nach dem Zweiten Weltkrieg begann der Wiederaufbau. Der RV 04 legte
+    mit dem Kauf einer Saalmaschine den Grundstein für das Kunstradfahren.
+
+    Am 23. September 1951 fand die erste gemeinsame Sportveranstaltung
+    beider Vereine statt. Dabei wurde auch das erste Radballspiel
+    in Mömlingen gezeigt.`
+  },
+  {
+    year: "1972",
+    title: "Die wilden Siebziger",
+    text: `Am 10. Dezember 1972 fusionierten beide Vereine
+    zum RV Einigkeit 04 Mömlingen.
+
+    Nach dem Bau der Kultur- und Sporthalle 1975 verbesserten sich
+    die Trainingsbedingungen erheblich.
+
+    1976 erreichten Ulrike Babilon und Ilona Helm den bayerischen
+    Vizemeistertitel im Zweier-Kunstradfahren.
+
+    1978 folgten zwei bayerische Meistertitel durch
+    Babilon/Helm und Helma Lieb.`
+  },
+  {
+    year: "1980er",
+    title: "Sportliche Entwicklung",
+    text: `In den 1980er-Jahren feierten weitere Kunstradfahrerinnen
+    große Erfolge.
+
+    Auch der Radball entwickelte sich erfolgreich.
+    Klaus-Peter Lieb und Uwe Ritter sowie Bernd Bickert
+    und Volker Roscher wurden Bezirksmeister.
+
+    1985 veranstaltete der Verein unter Julius Helm erstmals
+    ein großes internationales Radballturnier mit
+    international erfolgreichen Mannschaften.`
+  },
+  {
+    year: "1990er",
+    title: "Die erfolgreichen Neunziger",
+    text: `1991 begann der sportliche Triumphzug der
+    Radball-Schüler Torsten Herrmann und Marco Schuck.
+
+    Sie gewannen zahlreiche Bezirks- und Bayerische Meisterschaften
+    sowie süddeutsche Titel.
+
+    1992 wurden sie Deutsche B-Schüler-Meister
+    und gehören damit zu den erfolgreichsten Sportlern
+    der Vereinsgeschichte.`
+  }
+];
+---
+
+<MainLayout
+  title="Verein"
+  description="Die Geschichte des RV Einigkeit 04 Mömlingen seit 1904."
+>
+  <section class="hero">
+    <div class="container">
+      <h1>Unser Verein</h1>
+      <p>Über 120 Jahre Tradition, Sport und Gemeinschaft.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Unsere Geschichte</h2>
+
+      <p>
+        Die Geschichte des RV Einigkeit 04 Mömlingen reicht
+        bis ins Jahr 1904 zurück.
+      </p>
+
+      <div class="history-timeline">
+        {
+          history.map((item) => (
+            <article class="history-item">
+              <div class="history-year">{item.year}</div>
+
+              <div class="history-content">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</MainLayout>
