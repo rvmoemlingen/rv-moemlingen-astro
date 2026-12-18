@@ -1,0 +1,166 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+
+const photos = [
+  "DSC01414.jpg",
+  "DSC01427.jpg",
+  "DSC01436.jpg",
+  "DSC01442.jpg",
+];
+---
+
+<MainLayout
+  title="Radball"
+  description="Radball beim RV Einigkeit 04 Mömlingen: Sport, Mannschaften, Jugend und Training."
+>
+  <section class="hero">
+    <div class="container">
+      <h1>Radball</h1>
+      <p>Teamgeist. Geschicklichkeit. Leidenschaft.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Was ist Radball?</h2>
+
+      <p>
+        Radball ist eine Hallensportart, bei der mit speziellen Fahrrädern
+        in Mannschaften zu je zwei Spielern auf Tore gespielt wird.
+        Ein Spiel dauert zweimal sieben Minuten.
+      </p>
+
+      <p>
+        Die Regeln ähneln denen des Fußballs, allerdings gibt es einige
+        Besonderheiten:
+      </p>
+
+      <ul>
+        <li>
+          Berührt ein Spieler während des Spiels den Boden, darf er erst
+          wieder eingreifen, nachdem er die verlängerte Torlinie seines
+          eigenen Tores überfahren hat.
+        </li>
+        <li>
+          Bei Missachtung dieser Regel gibt es einen Freistoß,
+          im eigenen Strafraum einen Viermeter-Strafstoß.
+        </li>
+        <li>
+          Im eigenen Strafraum darf sich jeweils nur ein Spieler
+          einer Mannschaft befinden.
+        </li>
+        <li>
+          Dieser Spieler darf den Ball auch mit den Händen abwehren,
+          sofern beide Füße auf den Pedalen bleiben.
+        </li>
+      </ul>
+
+      <p>
+        Auch wenn Radball nicht zu den bekanntesten Sportarten gehört,
+        gibt es in Deutschland zahlreiche aktive Vereine.
+        In unserer Umgebung wird beispielsweise in Niedernberg,
+        Goldbach und Stockstadt Radball gespielt.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Radball in Bildern</h2>
+
+      <p>
+        Impressionen von der Radball-Weltmeisterschaft 2012
+        in der Aschaffenburger FanFrankenstolz Arena.
+      </p>
+
+      <div class="photo-gallery">
+        {
+          photos.map((filename) => (
+            <a
+              href={`/images/radball/${filename}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src={`/images/radball/${filename}`}
+                alt="Radball-Weltmeisterschaft 2012 in Aschaffenburg"
+                loading="lazy"
+              />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Unsere Aktiven</h2>
+
+      <p>
+        Mömlingen ist seit vielen Jahren mit einer aktiven Mannschaft
+        in der Bezirksliga Unterfranken West vertreten.
+      </p>
+
+      <p>
+        Die Mannschaft um Sascha Graner und Florian Lieb hat
+        den Verein über mehrere Spielzeiten in der Radball-Elite
+        vertreten.
+      </p>
+
+      <p>
+        Neben den sportlichen Ergebnissen steht dabei auch
+        die Gemeinschaft und die Freude am Radball im Mittelpunkt.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Unsere Jugend</h2>
+
+      <p>
+        Die Jugendarbeit ist ein wichtiger Bestandteil unseres Vereins.
+        Kinder und Jugendliche können bei uns die Sportart Radball
+        kennenlernen und gemeinsam trainieren.
+      </p>
+
+      <p>
+        Für den Nachwuchs stehen spezielle Radballräder
+        in unterschiedlichen Größen zur Verfügung.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Training & Schnuppertraining</h2>
+
+      <p>
+        Wir freuen uns über alle, die Radball einmal ausprobieren möchten.
+        Egal ob jung oder alt, Interessierte sind herzlich willkommen.
+      </p>
+
+      <h3>Trainingszeiten</h3>
+
+      <p>
+        <strong>Montags in der Ludwig-Ritter-Halle</strong>
+      </p>
+
+      <ul>
+        <li>17:15 – 18:00 Uhr: Kinder</li>
+        <li>18:00 – 19:00 Uhr: Jugend</li>
+        <li>19:00 – 21:00 Uhr: Aktive</li>
+      </ul>
+
+      <p>
+        Die Trainingszeiten stammen aus der bisherigen Homepage
+        und werden vor Veröffentlichung nochmals überprüft.
+      </p>
+
+      <a class="button-primary" href="/Kontakt/">
+        Kontakt aufnehmen
+      </a>
+    </div>
+  </section>
+</MainLayout>
