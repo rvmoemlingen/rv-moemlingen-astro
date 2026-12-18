@@ -1,0 +1,56 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "RV Einigkeit 04 Mömlingen – Radball und Vereinsleben",
+} = Astro.props;
+
+const navigation = [
+  { label: "Startseite", href: "/" },
+  { label: "Radball", href: "/Radball/" },
+  { label: "Verein", href: "/Verein/" },
+  { label: "Aktuelles & Termine", href: "/aktuelles/" },
+  { label: "Kontakt", href: "/Kontakt/" },
+];
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} | RV Einigkeit 04 Mömlingen</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">RV Einigkeit 04 Mömlingen</a>
+
+        <nav class="navigation" aria-label="Hauptnavigation">
+          {
+            navigation.map((item) => (
+              <a href={item.href}>{item.label}</a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© {new Date().getFullYear()} RV Einigkeit 04 Mömlingen</p>
+      </div>
+    </footer>
+  </body>
+</html>
