@@ -1,4 +1,6 @@
 ---
+import { sitePath } from "../utils/paths";
+
 interface Props {
   title?: string;
 }
@@ -23,7 +25,7 @@ const documents = files
         .replace(/\.pdf$/i, "")
         .replace(/[-_]/g, " ")
         .replace(/\b\w/g, (char) => char.toUpperCase()),
-      url: `/downloads/${encodeURIComponent(filename)}`,
+         url: sitePath(`downloads/${encodeURIComponent(filename)}`),
     };
   })
   .sort((a, b) => a.title.localeCompare(b.title, "de"));

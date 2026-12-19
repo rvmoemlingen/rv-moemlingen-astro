@@ -1,6 +1,7 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCollection } from "astro:content";
+import { sitePath } from "../../utils/paths";
 
 const news = (await getCollection("news"))
   .filter((item) => !item.data.draft)
@@ -49,7 +50,7 @@ const formatDate = (date: Date) =>
                 {formatDate(item.data.date)}
               </time>
               <h3>
-  <a href={`/aktuelles/${item.id}/`}>
+  <a href={sitePath(`aktuelles/${item.id}/`)}>
     {item.data.title}
   </a>
 </h3>

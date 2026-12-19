@@ -1,5 +1,6 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
+import { sitePath } from "../../utils/paths";
 
 const photos = [
   "DSC01414.jpg",
@@ -77,12 +78,12 @@ const photos = [
         {
           photos.map((filename) => (
             <a
-              href={`/images/radball/${filename}`}
+              href={sitePath(`images/radball/${filename}`)}
               target="_blank"
               rel="noopener noreferrer"
             >
               <img
-                src={`/images/radball/${filename}`}
+                src={sitePath(`images/radball/${filename}`)}
                 alt="Radball-Weltmeisterschaft 2012 in Aschaffenburg"
                 loading="lazy"
               />
@@ -158,7 +159,7 @@ const photos = [
         und werden vor Veröffentlichung nochmals überprüft.
       </p>
 
-      <a class="button-primary" href="/Kontakt/">
+      <a class="button-primary" href={sitePath("/Kontakt/")}>
         Kontakt aufnehmen
       </a>
     </div>

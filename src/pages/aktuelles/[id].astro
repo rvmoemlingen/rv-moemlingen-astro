@@ -1,6 +1,7 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCollection, render } from "astro:content";
+import { sitePath } from "../../utils/paths";
 
 export async function getStaticPaths() {
   const news = await getCollection("news", ({ data }) => !data.draft);
@@ -50,7 +51,7 @@ const formattedDate = article.data.date.toLocaleDateString("de-DE", {
 
       <Content />
 
-      <a class="back-link" href="/aktuelles/">
+      <a class="back-link" href={sitePath("/aktuelles/")}">
         ← Zurück zu Aktuelles & Termine
       </a>
     </div>
