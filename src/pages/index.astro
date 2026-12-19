@@ -1,20 +1,55 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import { sitePath } from "../utils/paths";
+import { getCollection } from "astro:content";
+
+const latestNews = (await getCollection("news"))
+  .filter((item) => !item.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+const upcomingEvents = (await getCollection("events"))
+  .filter((item) => !item.data.draft && item.data.date >= today)
+  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime())
+  .slice(0, 3);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("de-DE", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Berlin",
+  });
 ---
 
 <MainLayout
   title="Startseite"
   description="Willkommen beim RV Einigkeit 04 Mömlingen. Informationen rund um Radball und unser Vereinsleben."
 >
-  <section class="hero">
-    <div class="container">
-      <h1>Radball. Gemeinschaft. Tradition.</h1>
-      <p>Willkommen beim RV Einigkeit 04 Mömlingen.</p>
-    </div>
-  </section>
+  <section class="hero hero-home">
+  <div class="container hero-content">
+    <p class="hero-eyebrow">RV EINIGKEIT 04 MÖMLINGEN</p>
 
-  <section class="section">
+    <h1>
+      Radball.<br />
+      Leidenschaft.<br />
+      Gemeinschaft.
+    </h1>
+
+    <p class="hero-subtitle">
+      Sport und Tradition seit 1904.
+    </p>
+
+    <a class="hero-button" href={sitePath("/Radball/")}>
+      Radball entdecken →
+    </a>
+  </div>
+</section>
+
+  <section class="section home-intro">
     <div class="container">
       <h2>Herzlich willkommen!</h2>
       <p>
@@ -27,4 +62,62 @@ import { sitePath } from "../utils/paths";
       </p>
     </div>
   </section>
+
+ <section class="section home-updates">
+  <div class="container home-updates-grid">
+
+    <div class="home-updates-column">
+      <div class="section-heading">
+        <h2>Aktuelles</h2>
+        <a href={sitePath("/aktuelles/")}>Alle Nachrichten →</a>
+      </div>
+
+      <div class="compact-list">
+        {latestNews.map((item) => (
+          <article class="compact-item">
+            <time datetime={item.data.date.toISOString()}>
+              {formatDate(item.data.date)}
+            </time>
+
+            <h3>
+              <a href={sitePath(`aktuelles/${item.id}/`)}>
+                {item.data.title}
+              </a>
+            </h3>
+
+            <p>{item.data.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="home-updates-column">
+      <div class="section-heading">
+        <h2>Nächste Termine</h2>
+        <a href={sitePath("/aktuelles/")}>Alle Termine →</a>
+      </div>
+
+      <div class="compact-list">
+        {upcomingEvents.map((event) => (
+          <article class="compact-item">
+            <time datetime={event.data.date.toISOString()}>
+              {formatDate(event.data.date)}
+            </time>
+
+            <h3>{event.data.title}</h3>
+
+            {event.data.time && (
+              <p>{event.data.time} Uhr</p>
+            )}
+
+            {event.data.location && (
+              <p>{event.data.location}</p>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
 </MainLayout>

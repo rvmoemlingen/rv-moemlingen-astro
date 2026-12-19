@@ -14,12 +14,13 @@ const photos = [
   title="Radball"
   description="Radball beim RV Einigkeit 04 Mömlingen: Sport, Mannschaften, Jugend und Training."
 >
-  <section class="hero">
-    <div class="container">
-      <h1>Radball</h1>
-      <p>Teamgeist. Geschicklichkeit. Leidenschaft.</p>
-    </div>
-  </section>
+  <section class="hero hero-subpage hero-radball">
+  <div class="container">
+    <p class="hero-eyebrow">UNSER SPORT</p>
+    <h1>Radball</h1>
+    <p>Teamgeist. Geschicklichkeit. Leidenschaft.</p>
+  </div>
+</section>
 
   <section class="section">
     <div class="container">
@@ -143,21 +144,35 @@ const photos = [
       </p>
 
       <h3>Trainingszeiten</h3>
+      <p><strong>Ludwig-Ritter-Halle Mömlingen</strong></p>
 
-      <p>
-        <strong>Montags in der Ludwig-Ritter-Halle</strong>
-      </p>
+      <h4>Montag</h4>
+      <div class="training-schedule">
+        <div class="training-row">
+          <span>Kinder</span>
+          <strong>17:15 – 18:00 Uhr</strong>
+        </div>
+        <div class="training-row">
+          <span>Jugend</span>
+          <strong>18:00 – 19:00 Uhr</strong>
+        </div>
+        <div class="training-row">
+          <span>Aktive</span>
+          <strong>19:00 – 21:00 Uhr</strong>
+        </div>
+      </div>
 
-      <ul>
-        <li>17:15 – 18:00 Uhr: Kinder</li>
-        <li>18:00 – 19:00 Uhr: Jugend</li>
-        <li>19:00 – 21:00 Uhr: Aktive</li>
-      </ul>
-
-      <p>
-        Die Trainingszeiten stammen aus der bisherigen Homepage
-        und werden vor Veröffentlichung nochmals überprüft.
-      </p>
+      <h4>Freitag</h4>
+      <div class="training-schedule">
+        <div class="training-row">
+          <span>Kinder</span>
+          <strong>16:00 – 17:00 Uhr</strong>
+        </div>
+        <div class="training-row">
+          <span>Jugend</span>
+          <strong>17:00 – 18:00 Uhr</strong>
+        </div>
+      </div>
 
       <a class="button-primary" href={sitePath("/Kontakt/")}>
         Kontakt aufnehmen
