@@ -11,19 +11,26 @@ const events = (await getCollection("events"))
   .filter((item) => !item.data.draft)
   .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
 
-const today = new Date();
-today.setHours(0, 0, 0, 0);
+const today = new Date().toLocaleDateString("sv-SE", {
+  timeZone: "Europe/Berlin",
+});
 
 const upcomingEvents = events.filter(
-  (event) => event.data.date >= today
+  (event) => event.data.date.toISOString().slice(0, 10) >= today
 );
+
+const pastEvents = events
+  .filter(
+    (event) => event.data.date.toISOString().slice(0, 10) < today
+  )
+  .reverse();
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString("de-DE", {
     day: "2-digit",
     month: "long",
     year: "numeric",
-    timeZone: "Europe/Berlin",
+    timeZone: "UTC",
   });
 ---
 
@@ -31,10 +38,11 @@ const formatDate = (date: Date) =>
   title="Aktuelles & Termine"
   description="Neuigkeiten und Veranstaltungen des RV Einigkeit 04 Mömlingen."
 >
-  <section class="hero">
+  <section class="hero hero-subpage hero-news">
     <div class="container">
+      <p class="hero-eyebrow">VEREINSLEBEN</p>
       <h1>Aktuelles & Termine</h1>
-      <p>Neuigkeiten und Veranstaltungen aus unserem Vereinsleben.</p>
+      <p>Neuigkeiten, Spieltage und Veranstaltungen.</p>
     </div>
   </section>
 
@@ -42,21 +50,36 @@ const formatDate = (date: Date) =>
     <div class="container">
       <h2>Aktuelles</h2>
 
-      <div class="content-grid">
+      <div class="news-list">
         {
-          news.map((item) => (
-            <article class="content-card">
-              <time datetime={item.data.date.toISOString()}>
-                {formatDate(item.data.date)}
-              </time>
-              <h3>
-  <a href={sitePath(`aktuelles/${item.id}/`)}>
-    {item.data.title}
-  </a>
-</h3>
-              <p>{item.data.description}</p>
-            </article>
-          ))
+          news.length > 0 ? (
+            news.map((item) => (
+              <article class="news-list-item">
+                <time datetime={item.data.date.toISOString()}>
+                  {formatDate(item.data.date)}
+                </time>
+
+                <div>
+                  <h3>
+                    <a href={sitePath(`aktuelles/${item.id}/`)}>
+                      {item.data.title}
+                    </a>
+                  </h3>
+                  <p>{item.data.description}</p>
+                </div>
+
+                <a
+                  class="news-list-arrow"
+                  href={sitePath(`aktuelles/${item.id}/`)}
+                  aria-label={`Artikel lesen: ${item.data.title}`}
+                >
+                  →
+                </a>
+              </article>
+            ))
+          ) : (
+            <p>Aktuell gibt es keine neuen Nachrichten.</p>
+          )
         }
       </div>
     </div>
@@ -66,23 +89,57 @@ const formatDate = (date: Date) =>
     <div class="container">
       <h2>Kommende Termine</h2>
 
-      <div class="content-grid">
+      <div class="event-list">
         {
-          upcomingEvents.map((event) => (
-            <article class="content-card">
-              <time datetime={event.data.date.toISOString()}>
-                {formatDate(event.data.date)}
-              </time>
-              <h3>{event.data.title}</h3>
-              <p>{event.data.description}</p>
-              {event.data.time && <p>Uhrzeit: {event.data.time}</p>}
-              {event.data.location && (
-                <p>Ort: {event.data.location}</p>
-              )}
-            </article>
-          ))
+          upcomingEvents.length > 0 ? (
+            upcomingEvents.map((event) => (
+              <article class="event-list-item">
+                <time datetime={event.data.date.toISOString()}>
+                  {formatDate(event.data.date)}
+                </time>
+
+                <div class="event-details">
+                  <h3>{event.data.title}</h3>
+                  <p>{event.data.description}</p>
+
+                  {(event.data.time || event.data.location) && (
+                    <p class="event-meta">
+                      {event.data.time && `${event.data.time} Uhr`}
+                      {event.data.time && event.data.location && " · "}
+                      {event.data.location}
+                    </p>
+                  )}
+                </div>
+              </article>
+            ))
+          ) : (
+            <p>Aktuell sind keine kommenden Termine eingetragen.</p>
+          )
         }
       </div>
+
+      {
+        pastEvents.length > 0 && (
+          <details class="event-archive">
+            <summary>Vergangene Termine anzeigen</summary>
+
+            <div class="event-list">
+              {pastEvents.map((event) => (
+                <article class="event-list-item">
+                  <time datetime={event.data.date.toISOString()}>
+                    {formatDate(event.data.date)}
+                  </time>
+
+                  <div class="event-details">
+                    <h3>{event.data.title}</h3>
+                    <p>{event.data.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </details>
+        )
+      }
     </div>
   </section>
 </MainLayout>

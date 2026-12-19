@@ -918,3 +918,99 @@ address {
 .downloads-section {
   padding: 2rem 0 2.5rem;
 }
+
+/* News and events overview */
+
+.hero-news {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.82),
+      rgba(0, 0, 0, 0.45)
+    ),
+    url("/rv-moemlingen-astro/images/hero-radball.jpg");
+}
+
+.news-list,
+.event-list {
+  max-width: 950px;
+  margin-top: 1.5rem;
+}
+
+.news-list-item,
+.event-list-item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.news-list-item:first-child,
+.event-list-item:first-child {
+  border-top: 1px solid #e5e7eb;
+}
+
+.news-list-item time,
+.event-list-item time {
+  color: #b73535;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.news-list-item h3,
+.event-list-item h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.news-list-item p,
+.event-list-item p {
+  margin: 0;
+  color: #555b61;
+  font-size: 0.95rem;
+}
+
+.news-list-arrow {
+  color: #b73535;
+  font-size: 1.4rem;
+}
+
+.news-list-item a:hover {
+  color: #b73535;
+}
+
+.event-meta {
+  margin-top: 0.5rem !important;
+  font-weight: 600;
+}
+
+.event-archive {
+  max-width: 950px;
+  margin-top: 2rem;
+}
+
+.event-archive summary {
+  cursor: pointer;
+  color: #b73535;
+  font-weight: 600;
+}
+
+.event-archive summary:focus-visible {
+  outline: 2px solid #b73535;
+  outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  .news-list-item,
+  .event-list-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .news-list-item time,
+  .event-list-item time {
+    grid-column: 1 / -1;
+  }
+}
