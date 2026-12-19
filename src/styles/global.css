@@ -204,51 +204,6 @@ main {
   outline-offset: 3px;
 }
 
-.history-timeline {
-  margin-top: 3rem;
-  border-left: 3px solid var(--primary);
-  padding-left: 2rem;
-}
-
-.history-item {
-  position: relative;
-  margin-bottom: 3rem;
-}
-
-.history-item::before {
-  content: "";
-  position: absolute;
-  left: calc(-2rem - 10px);
-  top: 0.5rem;
-  width: 17px;
-  height: 17px;
-  background: var(--accent);
-  border: 3px solid var(--primary);
-  border-radius: 50%;
-}
-
-.history-year {
-  color: var(--primary);
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.history-content {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 12px;
-  margin-top: 0.75rem;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-}
-
-.history-content h3 {
-  margin-top: 0;
-}
-
-.history-content p {
-  white-space: pre-line;
-}
-
 .content-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -718,4 +673,248 @@ address {
   .radball-rules {
     grid-template-columns: 1fr;
   }
+}
+
+/* Training schedule */
+
+.training-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 900px;
+  margin: 1.5rem 0 2rem;
+}
+
+.training-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.training-card h4 {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: #f1f2f3;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.training-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+}
+
+.training-row + .training-row {
+  border-top: 1px solid #f0f0f0;
+}
+
+.training-row span {
+  color: #25282b;
+}
+
+.training-row strong {
+  color: #b73535;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .training-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .training-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+/* Verein history */
+
+.hero-verein {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.82),
+      rgba(0, 0, 0, 0.45)
+    ),
+    url("/rv-moemlingen-astro/images/hero-radball.jpg");
+}
+
+.history-accordion {
+  max-width: 900px;
+  margin-top: 2rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.history-entry {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.history-entry summary {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.history-entry summary::-webkit-details-marker {
+  display: none;
+}
+
+.history-year {
+  min-width: 110px;
+  color: #b73535;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.history-title {
+  flex: 1;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.history-toggle {
+  font-size: 1.5rem;
+  color: #b73535;
+  transition: transform 0.2s ease;
+}
+
+.history-entry[open] .history-toggle {
+  transform: rotate(45deg);
+}
+
+.history-text {
+  padding: 0 2rem 1.5rem 125px;
+}
+
+.history-text p {
+  white-space: pre-line;
+  line-height: 1.8;
+  color: #555b61;
+}
+
+.history-entry summary:focus-visible {
+  outline: 2px solid #b73535;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .history-entry summary {
+    gap: 0.75rem;
+  }
+
+  .history-year {
+    min-width: 85px;
+  }
+
+  .history-text {
+    padding: 0 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-toggle {
+    transition: none;
+  }
+}
+
+
+/* Compact document downloads */
+
+.download-list {
+  max-width: 900px;
+  margin-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.download-item {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e5e7eb;
+  text-decoration: none;
+}
+
+.download-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #b73535;
+  font-size: 1.4rem;
+}
+
+.download-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.download-title small {
+  display: block;
+  margin-top: 0.15rem;
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.download-action {
+  color: #b73535;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.download-item:hover .download-title,
+.download-item:hover .download-action {
+  color: #962a2a;
+}
+
+.download-item:focus-visible {
+  outline: 2px solid #b73535;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .download-item {
+    gap: 0.75rem;
+  }
+
+  .download-action {
+    font-size: 0;
+  }
+
+  .download-action::after {
+    content: "↓";
+    font-size: 1.2rem;
+  }
+}
+
+
+.downloads-section h2 {
+  margin-bottom: 0.5rem;
+}
+
+.downloads-section .download-list {
+  margin-top: 0.75rem;
+}
+
+.downloads-section {
+  padding: 2rem 0 2.5rem;
 }

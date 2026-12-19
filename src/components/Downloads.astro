@@ -31,7 +31,7 @@ const documents = files
   .sort((a, b) => a.title.localeCompare(b.title, "de"));
 ---
 
-<section class="section section-alt">
+<section class="section section-alt downloads-section">
   <div class="container">
     <h2>{title}</h2>
 
@@ -39,17 +39,22 @@ const documents = files
       documents.length > 0 ? (
         <div class="content-grid">
           {documents.map((document) => (
-            <article class="content-card">
-              <h3>{document.title}</h3>
+            <a
+              class="download-item"
+              href={document.url}
+              download
+            >
+              <span class="download-icon" aria-hidden="true">↓</span>
 
-              <a
-                class="button-primary"
-                href={document.url}
-                download
-              >
-                PDF herunterladen
-              </a>
-            </article>
+              <span class="download-title">
+                {document.title}
+                <small>PDF-Dokument</small>
+              </span>
+
+              <span class="download-action">
+                Herunterladen →
+              </span>
+            </a>
           ))}
         </div>
       ) : (
