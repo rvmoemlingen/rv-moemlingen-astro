@@ -1,0 +1,58 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const news = await getCollection("news", ({ data }) => !data.draft);
+
+  return news.map((article) => ({
+    params: { id: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+
+const formattedDate = article.data.date.toLocaleDateString("de-DE", {
+  day: "2-digit",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Berlin",
+});
+---
+
+<MainLayout
+  title={article.data.title}
+  description={article.data.description}
+>
+  <section class="hero">
+    <div class="container">
+      <p>{article.data.category || "Aktuelles"}</p>
+      <h1>{article.data.title}</h1>
+      <time datetime={article.data.date.toISOString()}>
+        {formattedDate}
+      </time>
+    </div>
+  </section>
+
+  <article class="section">
+    <div class="container news-article">
+      {
+        article.data.image && (
+          <img
+            class="news-image"
+            src={article.data.image}
+            alt={article.data.title}
+          />
+        )
+      }
+
+      <Content />
+
+      <a class="back-link" href="/aktuelles/">
+        ← Zurück zu Aktuelles & Termine
+      </a>
+    </div>
+  </article>
+</MainLayout>

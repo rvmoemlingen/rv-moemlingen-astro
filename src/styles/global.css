@@ -262,3 +262,87 @@ main {
 .content-card h3 {
   margin: 0.75rem 0;
 }
+
+.news-article {
+  max-width: 850px;
+}
+
+.news-article p {
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.news-article h2,
+.news-article h3 {
+  color: var(--primary);
+  margin-top: 2rem;
+}
+
+.news-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 3rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.contact-form {
+  max-width: 700px;
+  margin-top: 2rem;
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+}
+
+.form-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.form-field input,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  background: white;
+  color: var(--text);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.form-notice {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 1.5rem;
+}
+
+.contact-form button {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+address {
+  font-style: normal;
+  line-height: 1.9;
+}

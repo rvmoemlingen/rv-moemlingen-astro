@@ -1,0 +1,115 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Kontakt"
+  description="Kontakt zum RV Einigkeit 04 Mömlingen."
+>
+  <section class="hero">
+    <div class="container">
+      <h1>Kontakt</h1>
+      <p>Wir freuen uns auf deine Nachricht.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Unser Vorstand</h2>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <h3>1. Vorstand</h3>
+          <p>Florian Lieb</p>
+        </article>
+
+        <article class="content-card">
+          <h3>2. Vorstand</h3>
+          <p>Sascha Graner</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Unsere Sporthalle</h2>
+
+      <address>
+        <strong>Ludwig-Ritter-Halle</strong><br />
+        Königsberger Straße 2<br />
+        63853 Mömlingen
+      </address>
+
+      <p>
+        <a
+          class="button-primary"
+          href="https://www.google.com/maps/search/?api=1&query=Ludwig-Ritter-Halle+Moemlingen"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Anfahrt auf Google Maps anzeigen
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Schreib uns eine Nachricht</h2>
+
+      <p>
+        Du hast Fragen zum Verein oder möchtest Radball
+        ausprobieren? Wir freuen uns auf deine Nachricht.
+      </p>
+
+      <form
+        class="contact-form"
+        action="https://form.taxi/s/cxcmwjnr"
+        method="POST"
+      >
+        <div class="form-field">
+          <label for="name">Dein Name *</label>
+          <input
+            type="text"
+            id="name"
+            name="Name"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="email">Deine E-Mail-Adresse *</label>
+          <input
+            type="email"
+            id="email"
+            name="Email"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="message">Deine Nachricht *</label>
+          <textarea
+            id="message"
+            name="Nachricht"
+            rows="7"
+            required
+          ></textarea>
+        </div>
+
+        <p class="form-notice">
+          Deine Angaben werden ausschließlich zur Bearbeitung
+          deiner Anfrage verwendet. Weitere Informationen
+          findest du in unserer Datenschutzerklärung.
+        </p>
+
+        <button class="button-primary" type="submit">
+          Nachricht senden
+        </button>
+      </form>
+    </div>
+  </section>
+</MainLayout>

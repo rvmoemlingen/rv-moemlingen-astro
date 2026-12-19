@@ -1,0 +1,58 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = "Dokumente & Downloads" } = Astro.props;
+
+const files = Object.keys(
+  import.meta.glob("/public/downloads/*.pdf", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  })
+);
+
+const documents = files
+  .map((file) => {
+    const filename = file.split("/").pop()!;
+
+    return {
+      filename,
+      title: filename
+        .replace(/\.pdf$/i, "")
+        .replace(/[-_]/g, " ")
+        .replace(/\b\w/g, (char) => char.toUpperCase()),
+      url: `/downloads/${encodeURIComponent(filename)}`,
+    };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title, "de"));
+---
+
+<section class="section section-alt">
+  <div class="container">
+    <h2>{title}</h2>
+
+    {
+      documents.length > 0 ? (
+        <div class="content-grid">
+          {documents.map((document) => (
+            <article class="content-card">
+              <h3>{document.title}</h3>
+
+              <a
+                class="button-primary"
+                href={document.url}
+                download
+              >
+                PDF herunterladen
+              </a>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p>Aktuell stehen keine Dokumente zum Download bereit.</p>
+      )
+    }
+  </div>
+</section>
