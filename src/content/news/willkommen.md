@@ -3,7 +3,7 @@ title: "Willkommen auf unserer neuen Homepage"
 date: 2026-12-18
 category: "Verein"
 description: "Unsere neue Vereinswebsite ist in Vorbereitung."
-draft: false
+draft: true
 ---
 
 Wir arbeiten derzeit an einer neuen Homepage für den

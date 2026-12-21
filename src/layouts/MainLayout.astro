@@ -29,20 +29,45 @@ const navigation = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href={sitePath("/favicon.png")} />
+    <link rel="icon" type="image/x-icon" href={sitePath("/favicon.ico")} />
     <title>{title} | RV Einigkeit 04 Mömlingen</title>
   </head>
   <body style={`--hero-image: url("${sitePath("images/hero-radball.webp")}")`}>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href={sitePath("/")}>RV Einigkeit 04 Mömlingen</a>
+        <a class="brand" href={sitePath("/")}>
+          RV Einigkeit 04 Mömlingen
+        </a>
 
-        <nav class="navigation" aria-label="Hauptnavigation">
+        <!-- Desktop navigation -->
+        <nav class="navigation desktop-navigation" aria-label="Hauptnavigation">
           {
             navigation.map((item) => (
               <a href={sitePath(item.href)}>{item.label}</a>
             ))
           }
         </nav>
+
+        <!-- Mobile navigation -->
+        <details class="mobile-menu">
+          <summary aria-label="Navigation öffnen">
+            <span class="menu-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span>Menü</span>
+          </summary>
+
+          <nav class="mobile-navigation" aria-label="Mobile Navigation">
+            {
+              navigation.map((item) => (
+                <a href={sitePath(item.href)}>{item.label}</a>
+              ))
+            }
+          </nav>
+        </details>
       </div>
     </header>
 

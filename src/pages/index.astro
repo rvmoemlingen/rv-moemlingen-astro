@@ -73,21 +73,27 @@ const formatDate = (date: Date) =>
       </div>
 
       <div class="compact-list">
-        {latestNews.map((item) => (
-          <article class="compact-item">
-            <time datetime={item.data.date.toISOString()}>
-              {formatDate(item.data.date)}
-            </time>
+        {latestNews.length > 0 ? (
+          latestNews.map((item) => (
+            <article class="compact-item">
+              <time datetime={item.data.date.toISOString()}>
+                {formatDate(item.data.date)}
+              </time>
 
-            <h3>
-              <a href={sitePath(`aktuelles/${item.id}/`)}>
-                {item.data.title}
-              </a>
-            </h3>
+              <h3>
+                <a href={sitePath(`aktuelles/${item.id}/`)}>
+                  {item.data.title}
+                </a>
+              </h3>
 
-            <p>{item.data.description}</p>
-          </article>
-        ))}
+              <p>{item.data.description}</p>
+            </article>
+          ))
+        ) : (
+          <p class="empty-notice">
+            Aktuell gibt es keine neuen Nachrichten.
+          </p>
+        )}
       </div>
     </div>
 
@@ -98,23 +104,24 @@ const formatDate = (date: Date) =>
       </div>
 
       <div class="compact-list">
-        {upcomingEvents.map((event) => (
-          <article class="compact-item">
-            <time datetime={event.data.date.toISOString()}>
-              {formatDate(event.data.date)}
-            </time>
+        {upcomingEvents.length > 0 ? (
+          upcomingEvents.map((event) => (
+            <article class="compact-item">
+              <time datetime={event.data.date.toISOString()}>
+                {formatDate(event.data.date)}
+              </time>
 
-            <h3>{event.data.title}</h3>
+              <h3>{event.data.title}</h3>
 
-            {event.data.time && (
-              <p>{event.data.time} Uhr</p>
-            )}
-
-            {event.data.location && (
-              <p>{event.data.location}</p>
-            )}
-          </article>
-        ))}
+              {event.data.time && <p>{event.data.time} Uhr</p>}
+              {event.data.location && <p>{event.data.location}</p>}
+            </article>
+          ))
+        ) : (
+          <p class="empty-notice">
+            Aktuell sind keine kommenden Termine eingetragen.
+          </p>
+        )}
       </div>
     </div>
 

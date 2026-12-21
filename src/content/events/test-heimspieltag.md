@@ -5,7 +5,7 @@ time: "10:00"
 location: "Ludwig-Ritter-Halle"
 description: "Beispiel für einen zukünftigen Radball-Heimspieltag."
 featured: true
-draft: false
+draft: true
 ---
 
 Dies ist eine Testveranstaltung zur Überprüfung
