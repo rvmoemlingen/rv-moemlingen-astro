@@ -324,7 +324,7 @@ address {
       rgba(0, 0, 0, 0.35) 65%,
       rgba(0, 0, 0, 0.15) 100%
     ),
-    url("/rv-moemlingen-astro/images/hero-radball.jpg");
+    var(--hero-image);
 
   background-size: cover;
   background-position: center;
@@ -603,7 +603,7 @@ address {
       rgba(0, 0, 0, 0.78),
       rgba(0, 0, 0, 0.35)
     ),
-    url("/rv-moemlingen-astro/images/hero-radball.jpg");
+    var(--hero-image);
 }
 
 .hero-subpage h1 {
@@ -745,7 +745,7 @@ address {
       rgba(0, 0, 0, 0.82),
       rgba(0, 0, 0, 0.45)
     ),
-    url("/rv-moemlingen-astro/images/hero-radball.jpg");
+    var(--hero-image);
 }
 
 .history-accordion {
@@ -928,7 +928,7 @@ address {
       rgba(0, 0, 0, 0.82),
       rgba(0, 0, 0, 0.45)
     ),
-    url("/rv-moemlingen-astro/images/hero-radball.jpg");
+    var(--hero-image);
 }
 
 .news-list,
@@ -1024,7 +1024,7 @@ address {
       rgba(0, 0, 0, 0.82),
       rgba(0, 0, 0, 0.45)
     ),
-    url("/rv-moemlingen-astro/images/hero-radball.jpg");
+    var(--hero-image);
 }
 
 /* Compact contact sections */
