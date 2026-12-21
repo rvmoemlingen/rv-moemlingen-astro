@@ -51,8 +51,16 @@ const navigation = [
     </main>
 
     <footer class="site-footer">
-      <div class="container">
-        <p>© {new Date().getFullYear()} RV Einigkeit 04 Mömlingen</p>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <strong>RV Einigkeit 04 Mömlingen</strong>
+          <span>© {new Date().getFullYear()} · Alle Rechte vorbehalten</span>
+        </div>
+
+        <nav class="footer-links" aria-label="Rechtliche Informationen">
+          <a href={sitePath("/impressum/")}>Impressum</a>
+          <a href={sitePath("/datenschutz/")}>Datenschutz</a>
+        </nav>
       </div>
     </footer>
   </body>

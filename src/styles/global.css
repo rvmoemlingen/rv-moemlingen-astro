@@ -1014,3 +1014,140 @@ address {
     grid-column: 1 / -1;
   }
 }
+
+/* Contact page */
+
+.hero-contact {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.82),
+      rgba(0, 0, 0, 0.45)
+    ),
+    url("/rv-moemlingen-astro/images/hero-radball.jpg");
+}
+
+/* Compact contact sections */
+
+.hero-contact ~ .section {
+  padding: 2.5rem 0;
+}
+
+.hero-contact ~ .section h2 {
+  margin-bottom: 1rem;
+}
+
+
+/* Compact board member cards */
+
+.board-grid {
+  max-width: 800px;
+  gap: 1rem;
+}
+
+.board-card {
+  padding: 1.25rem 1.5rem;
+}
+
+.board-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.board-card p {
+  margin: 0;
+}
+
+/* Legal pages */
+
+.legal-page {
+  padding: 3rem 0 4rem;
+}
+
+.legal-page .container {
+  max-width: 900px;
+}
+
+.legal-page h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.legal-page h2 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.legal-page p {
+  line-height: 1.8;
+}
+
+/* Modern footer */
+
+.site-footer {
+  background: #25282b;
+  color: #ffffff;
+  padding: 1.75rem 0;
+  border-top: 1px solid #3a3d40;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.footer-brand strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.footer-brand span {
+  font-size: 0.8rem;
+  color: #aeb4ba;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.footer-links a {
+  color: #d1d5db;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .footer-links {
+    gap: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-links a {
+    transition: none;
+  }
+}

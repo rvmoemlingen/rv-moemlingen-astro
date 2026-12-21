@@ -1,29 +1,31 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
+import { sitePath } from "../../utils/paths";
 ---
 
 <MainLayout
   title="Kontakt"
   description="Kontakt zum RV Einigkeit 04 Mömlingen."
 >
-  <section class="hero">
-    <div class="container">
-      <h1>Kontakt</h1>
-      <p>Wir freuen uns auf deine Nachricht.</p>
-    </div>
-  </section>
+  <section class="hero hero-subpage hero-contact">
+  <div class="container">
+    <p class="hero-eyebrow">WIR SIND FÜR EUCH DA</p>
+    <h1>Kontakt</h1>
+    <p>Fragen zum Verein oder Lust auf Radball? Meldet euch!</p>
+  </div>
+</section>
 
   <section class="section">
     <div class="container">
       <h2>Unser Vorstand</h2>
 
-      <div class="content-grid">
-        <article class="content-card">
+      <div class="content-grid board-grid">
+        <article class="content-card board-card">
           <h3>1. Vorstand</h3>
           <p>Florian Lieb</p>
         </article>
 
-        <article class="content-card">
+        <article class="content-card board-card">
           <h3>2. Vorstand</h3>
           <p>Sascha Graner</p>
         </article>
@@ -95,7 +97,7 @@ import MainLayout from "../../layouts/MainLayout.astro";
           <textarea
             id="message"
             name="Nachricht"
-            rows="7"
+            rows="5"
             required
           ></textarea>
         </div>
@@ -103,7 +105,10 @@ import MainLayout from "../../layouts/MainLayout.astro";
         <p class="form-notice">
           Deine Angaben werden ausschließlich zur Bearbeitung
           deiner Anfrage verwendet. Weitere Informationen
-          findest du in unserer Datenschutzerklärung.
+          findest du in unserer 
+          <a href={sitePath("/datenschutz/")}>
+             Datenschutzerklärung
+          </a>.
         </p>
 
         <button class="button-primary" type="submit">
